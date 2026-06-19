@@ -19,7 +19,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build all packages
         run: |
@@ -30,6 +30,9 @@ jobs:
 
       - name: Typecheck (root tsc -b)
         run: npx tsc -b --verbose 2>&1 | tail -20
+
+      - name: Lint
+        run: npm run lint
 
       - name: Generate self-snapshot for math-discipline tests
         run: node packages/codegraph/dist/cli/index.js analyze

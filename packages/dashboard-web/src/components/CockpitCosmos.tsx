@@ -1,4 +1,4 @@
-import { Show, createEffect, createMemo, onCleanup, onMount } from 'solid-js'
+import { createEffect, createMemo, onCleanup, onMount } from 'solid-js'
 import { mountCosmos, type CosmosDataset, type CosmosInstance, type CosmosNode } from '../lib/cosmos.js'
 import type { StagePins } from './CockpitPipeline.js'
 

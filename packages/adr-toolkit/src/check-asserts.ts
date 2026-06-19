@@ -120,7 +120,7 @@ function resolveSymbol(
 
   // Essaie chaque entrée de srcDirs × {.ts, .tsx, /index.ts}
   let sourceFile = null
-  let triedPaths: string[] = []
+  const triedPaths: string[] = []
   for (const srcDir of config.srcDirs) {
     const candidates = [
       path.join(config.rootDir, srcDir, modulePart + '.ts'),

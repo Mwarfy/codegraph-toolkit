@@ -15,7 +15,7 @@
 
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises'
 import { readFileSync } from 'node:fs'
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import * as path from 'node:path'
 import type { AdrToolkitConfig } from './config.js'
 
@@ -213,8 +213,9 @@ function renderTensionsForBrief(tensions: SynopsisTension[]): string {
 
 function recentCommits(rootDir: string): string[] {
   try {
-    const out = execSync(
-      `git -C "${rootDir}" log --since="14 days ago" --oneline`,
+    const out = execFileSync(
+      'git',
+      ['-C', rootDir, 'log', '--since=14 days ago', '--oneline'],
       { encoding: 'utf-8' },
     )
     return out.trim().split('\n').filter(Boolean).slice(0, 12)

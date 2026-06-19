@@ -6,7 +6,7 @@
  * vs dispersé).
  */
 
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import * as path from 'node:path'
 
 export interface RecentArgs {
@@ -25,8 +25,9 @@ export function codegraphRecent(args: RecentArgs): { content: string } {
 
   let log = ''
   try {
-    log = execSync(
-      `git log --no-merges --since="${weeks}.weeks.ago" --pretty=format:"%h|%an|%ar|%s" -- "${relPath}"`,
+    log = execFileSync(
+      'git',
+      ['log', '--no-merges', `--since=${weeks}.weeks.ago`, '--pretty=format:%h|%an|%ar|%s', '--', relPath],
       { cwd: repoRoot, timeout: 2000, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] },
     ).toString().trim()
   } catch {
@@ -50,10 +51,11 @@ export function codegraphRecent(args: RecentArgs): { content: string } {
   // Age (first commit ever for this file)
   let firstCommitDate = ''
   try {
-    firstCommitDate = execSync(
-      `git log --diff-filter=A --pretty=format:"%ar" --reverse -- "${relPath}" | head -1`,
+    firstCommitDate = execFileSync(
+      'git',
+      ['log', '--diff-filter=A', '--pretty=format:%ar', '--reverse', '--', relPath],
       { cwd: repoRoot, timeout: 1000, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] },
-    ).toString().trim()
+    ).toString().split('\n')[0].trim()
   } catch { /* git unavailable or no first commit — leave firstCommitDate '' */ }
 
   const lines: string[] = []
