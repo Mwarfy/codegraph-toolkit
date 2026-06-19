@@ -2,6 +2,11 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json'],
+      // Pas de seuil bloquant pour l'instant (à activer plus tard).
+    },
     include: ['packages/*/tests/**/*.test.ts'],
     // Legacy tests in Sentinel utilisaient node:assert + run().catch() pattern.
     // On ne les inclut pas ici. Pour les exécuter : tsx packages/codegraph/tests/<name>.test.ts

@@ -14,6 +14,8 @@
 
 import type { DsmResult } from '../core/types.js'
 
+// Placeholder d'options réservé pour une future config (filtrage d'edges).
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface DsmOptions {
   /**
    * Filtre les edges par type si caller passe un snapshot edge brut. Par

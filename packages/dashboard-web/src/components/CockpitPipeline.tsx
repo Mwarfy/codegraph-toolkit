@@ -1,4 +1,4 @@
-import { For, Show, createMemo, createSignal, onCleanup, onMount } from 'solid-js'
+import { For, Show, createMemo, onCleanup, onMount } from 'solid-js'
 import { store } from '../store.js'
 import type { TelemetryRecord, TelemetrySummary } from '../lib/api.js'
 

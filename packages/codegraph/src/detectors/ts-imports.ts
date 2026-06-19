@@ -166,7 +166,7 @@ export class TsImportDetector implements Detector {
     // Determine which sub-project the importing file is in
     // e.g., backend/src/foo.ts → backend/src/
     const parts = fromFilePath.split('/')
-    let srcIndex = parts.indexOf('src')
+    const srcIndex = parts.indexOf('src')
     if (srcIndex < 0) return null
 
     const projectPrefix = parts.slice(0, srcIndex + 1).join('/')
